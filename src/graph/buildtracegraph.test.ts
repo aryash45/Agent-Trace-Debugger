@@ -70,3 +70,88 @@ test("throws an error for missing parent", () => {
         /Missing parent/
     );
 });
+
+test("throws an error when a span is its own parent", () => {
+    const invalid: Span[] = [
+        {
+            id: "A",
+            parentId: "A",
+            name: "Agent",
+            start: 0,
+            end: 5,
+            tokens: 100,
+            state: "ok",
+        },
+    ];
+
+    assert.throws(
+        () => buildTraceGraph(invalid),
+        /Circular parent relationship/
+    );
+});
+
+test("throws an error for a two-span circular relationship", () => {
+    const invalid: Span[] = [
+        {
+            id: "A",
+            parentId: "B",
+            name: "Agent A",
+            start: 0,
+            end: 2,
+            tokens: 100,
+            state: "ok",
+        },
+        {
+            id: "B",
+            parentId: "A",
+            name: "Agent B",
+            start: 1,
+            end: 3,
+            tokens: 100,
+            state: "ok",
+        },
+    ];
+
+    assert.throws(
+        () => buildTraceGraph(invalid),
+        /Circular parent relationship/
+    );
+});
+
+test("detects circular relationships without root spans", () => {
+    const invalid: Span[] = [
+        {
+            id: "A",
+            parentId: "B",
+            name: "Agent A",
+            start: 0,
+            end: 2,
+            tokens: 100,
+            state: "ok",
+        },
+        {
+            id: "B",
+            parentId: "C",
+            name: "Agent B",
+            start: 1,
+            end: 3,
+            tokens: 100,
+            state: "ok",
+        },
+        {
+            id: "C",
+            parentId: "A",
+            name: "Agent C",
+            start: 2,
+            end: 4,
+            tokens: 100,
+            state: "ok",
+        },
+    ];
+
+    assert.throws(
+        () => buildTraceGraph(invalid),
+        /Circular parent relationship/
+    );
+});
+

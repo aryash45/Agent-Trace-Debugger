@@ -55,7 +55,7 @@ npx tsc --noEmit
 src/
 ├── parser/
 │   ├── parseTrace.ts     # parseTrace() + isValidSpan()
-│   └── parseTrace.test.ts  # Stage 1 tests (node:test)
+│   └── parseTrace.test.ts  # Parser tests (node:test)
 ├── models/
 │   └── types.ts          # Span and ExecutionState types
 └── index.ts              # Public entry point

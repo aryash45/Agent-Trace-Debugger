@@ -1,4 +1,4 @@
-// Stage 1 tests — src/parser/parseTrace.test.ts
+// Parser tests — src/parser/parseTrace.test.ts
 // Uses Node.js built-in test runner (no extra dependencies).
 // Run with: npm test
 
@@ -40,7 +40,7 @@ function without(field: string): Record<string, unknown> {
     return copy;
 }
 
-// ─── Task 1: valid span with state "ok" ───────────────────────────────────────
+// ─── valid span with state "ok" ───────────────────────────────────────────────
 
 test("valid span with state ok", () => {
     const result = parseTrace(line({ ...VALID, state: "ok" }));
@@ -48,7 +48,7 @@ test("valid span with state ok", () => {
     assert.equal(result[0]?.state, "ok");
 });
 
-// ─── Task 2: valid span with state "error" ────────────────────────────────────
+// ─── valid span with state "error" ────────────────────────────────────────────
 
 test("valid span with state error", () => {
     const result = parseTrace(line({ ...VALID, state: "error" }));
@@ -56,7 +56,7 @@ test("valid span with state error", () => {
     assert.equal(result[0]?.state, "error");
 });
 
-// ─── Task 3: invalid state values ─────────────────────────────────────────────
+// ─── invalid state values ─────────────────────────────────────────────────────
 
 test("state: 'failed' is invalid", () => {
     assert.throws(
@@ -93,7 +93,7 @@ test("state: missing is invalid", () => {
     );
 });
 
-// ─── Task 4: invalid / missing id ────────────────────────────────────────────
+// ─── invalid / missing id ────────────────────────────────────────────────────
 
 test("id: missing is invalid", () => {
     assert.throws(
@@ -116,7 +116,7 @@ test("id: number is invalid", () => {
     );
 });
 
-// ─── Task 5: invalid / missing name ──────────────────────────────────────────
+// ─── invalid / missing name ──────────────────────────────────────────────────
 
 test("name: missing is invalid", () => {
     assert.throws(
@@ -132,7 +132,7 @@ test("name: empty string is invalid", () => {
     );
 });
 
-// ─── Task 6: non-finite start ─────────────────────────────────────────────────
+// ─── non-finite start ─────────────────────────────────────────────────────────
 
 test("start: Infinity is invalid", () => {
     // JSON.stringify turns Infinity to null, so construct the line manually.
@@ -156,7 +156,7 @@ test("start: string is invalid", () => {
     );
 });
 
-// ─── Task 7: non-finite end ───────────────────────────────────────────────────
+// ─── non-finite end ───────────────────────────────────────────────────────────
 
 test("end: null is invalid", () => {
     assert.throws(
@@ -172,7 +172,7 @@ test("end: string is invalid", () => {
     );
 });
 
-// ─── Task 8: negative tokens ──────────────────────────────────────────────────
+// ─── negative tokens ──────────────────────────────────────────────────────────
 
 test("tokens: -1 is invalid", () => {
     assert.throws(
@@ -187,7 +187,7 @@ test("tokens: 0 is valid (zero is non-negative)", () => {
     assert.equal(result[0]?.tokens, 0);
 });
 
-// ─── Task 9: malformed JSON ───────────────────────────────────────────────────
+// ─── malformed JSON ───────────────────────────────────────────────────────────
 
 test("malformed JSON throws with correct message", () => {
     assert.throws(
@@ -204,7 +204,7 @@ test("malformed JSON error is distinct from invalid span error", () => {
     assert.throws(() => parseTrace('{"id":""}'), /Invalid span/);
 });
 
-// ─── Task 10: blank lines are skipped ────────────────────────────────────────
+// ─── blank lines are skipped ────────────────────────────────────────────────
 
 test("blank lines do not produce spans", () => {
     const input = [line(VALID), "   ", "", line({ ...VALID, id: "span-2" })].join("\n");
@@ -216,7 +216,7 @@ test("input of only blank lines returns empty array", () => {
     assert.deepEqual(parseTrace("   \n\n  \n"), []);
 });
 
-// ─── Task 11: physical line numbering with blank lines ───────────────────────
+// ─── physical line numbering with blank lines ───────────────────────────────
 
 test("error message reports physical line number, not logical span index", () => {
     // Physical layout:
@@ -245,7 +245,7 @@ test("invalid span error also uses physical line number", () => {
     );
 });
 
-// ─── Task 12: zero-duration span (start === end) ─────────────────────────────
+// ─── zero-duration span (start === end) ─────────────────────────────────────
 
 test("zero-duration span (start === end) is valid", () => {
     const result = parseTrace(line({ ...VALID, start: 50, end: 50 }));
@@ -268,7 +268,7 @@ test("CRLF line endings are handled correctly", () => {
     assert.equal(result.length, 2);
 });
 
-// ─── Task 13: parentId validation ────────────────────────────────────────────
+// ─── parentId validation ────────────────────────────────────────────────────
 
 test("parentId: missing is valid", () => {
     const result = parseTrace(line(VALID));

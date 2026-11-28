@@ -13,7 +13,7 @@ export type TraceGraph = {
 export function buildTraceGraph(spans: Span[]): TraceGraph {
     const nodeMap = new Map<string, TraceNode>();
 
-    // Step 1: Create a node for every span.
+    //  Create a node for every span.
     for (const span of spans) {
         if (nodeMap.has(span.id)) {
             throw new Error(`Duplicate span ID: ${span.id}`);
@@ -27,7 +27,7 @@ export function buildTraceGraph(spans: Span[]): TraceGraph {
 
     const roots: TraceNode[] = [];
 
-    // Step 2: Connect children to their parents.
+    //  Connect children to their parents.
     for (const span of spans) {
         const node = nodeMap.get(span.id)!;
 
@@ -47,5 +47,41 @@ export function buildTraceGraph(spans: Span[]): TraceGraph {
         parent.children.push(node);
     }
 
+    // Detect circular relationships.
+    const visited = new Set<string>();
+    const active = new Set<string>();
+
+    function detectCycles(node: TraceNode): void {
+        const id = node.span.id;
+
+        if (active.has(id)) {
+            throw new Error(
+                `Circular parent relationship detected at span "${id}"`
+            );
+        }
+
+        if (visited.has(id)) {
+            return;
+        }
+
+        active.add(id);
+
+        for (const child of node.children) {
+            detectCycles(child);
+        }
+
+        active.delete(id);
+        visited.add(id);
+    }
+
+    // Check every node, including disconnected cycles.
+    for (const node of nodeMap.values()) {
+        detectCycles(node);
+    }
+
+
     return { roots };
+
+
+
 }
