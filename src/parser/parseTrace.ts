@@ -1,4 +1,4 @@
-import type { Span } from "./types.js";
+import type { Span } from "../models/types.js";
 
 function isValidSpan(value: unknown): value is Span {
     if (typeof value !== "object" || value === null) {
@@ -6,33 +6,32 @@ function isValidSpan(value: unknown): value is Span {
     }
     const span = value as Record<string, unknown>;
 
-    // Task 7: id must be a non-empty string
+    // id must be a non-empty string
     if (typeof span.id !== "string" || span.id.length === 0) {
         return false;
     }
 
-    // Task 8: name must be a non-empty string
+    // name must be a non-empty string
     if (typeof span.name !== "string" || span.name.length === 0) {
         return false;
     }
 
-    // Task 9a: start must be a finite number
+    // start must be a finite number
     if (typeof span.start !== "number" || !Number.isFinite(span.start)) {
         return false;
     }
 
-    // Task 9b: end must be a finite number
+    // end must be a finite number
     if (typeof span.end !== "number" || !Number.isFinite(span.end)) {
         return false;
     }
 
-    // Task 9c: tokens must be a finite, non-negative number
-    // NOTE: original code had the isFinite check inverted (bug) — fixed here.
+    // tokens must be a finite, non-negative number
     if (typeof span.tokens !== "number" || !Number.isFinite(span.tokens) || span.tokens < 0) {
         return false;
     }
 
-    // Task 10: state must be exactly "ok" or "error" (runtime check, not just TypeScript)
+    // state must be exactly "ok" or "error" (runtime check, not just TypeScript)
     if (span.state !== "ok" && span.state !== "error") {
         return false;
     }
@@ -53,7 +52,7 @@ export function parseTrace(input: string): Span[] {
             continue;
         }
 
-        // Task 11: parse first, then validate — two distinct error cases.
+        // Parse first, then validate — two distinct error cases.
         let parsed: unknown;
         try {
             parsed = JSON.parse(line);

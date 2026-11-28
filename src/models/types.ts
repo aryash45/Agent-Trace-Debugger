@@ -8,6 +8,3 @@ export type Span = {
     tokens: number;
     state: ExecutionState;
 };
-
-export type span = Span;
-

@@ -32,7 +32,7 @@ type Span = {
 ### Usage
 
 ```ts
-import { parseTrace } from "./src/main.js";
+import { parseTrace } from "./src/index.js";
 
 const spans = parseTrace(myJsonlString);
 ```
@@ -53,9 +53,12 @@ npx tsc --noEmit
 
 ```
 src/
-  main.ts         # parseTrace() + isValidSpan()
-  main.test.ts    # Stage 1 tests (node:test)
-  types.ts        # Span and ExecutionState types
+├── parser/
+│   ├── parseTrace.ts     # parseTrace() + isValidSpan()
+│   └── parseTrace.test.ts  # Stage 1 tests (node:test)
+├── models/
+│   └── types.ts          # Span and ExecutionState types
+└── index.ts              # Public entry point
 package.json
 tsconfig.json
 ```

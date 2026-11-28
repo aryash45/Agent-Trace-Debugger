@@ -1,10 +1,10 @@
-// Stage 1 tests — src/main.test.ts
+// Stage 1 tests — src/parser/parseTrace.test.ts
 // Uses Node.js built-in test runner (no extra dependencies).
 // Run with: npm test
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseTrace } from "./main.js";
+import { parseTrace } from "./parseTrace.js";
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 
