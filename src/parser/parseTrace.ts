@@ -6,8 +6,17 @@ function isValidSpan(value: unknown): value is Span {
     }
     const span = value as Record<string, unknown>;
 
-    // id must be a non-empty string
+
     if (typeof span.id !== "string" || span.id.length === 0) {
+        return false;
+    }
+
+
+    // parentId is optional, but must be a non-empty string if provided
+    if (
+        "parentId" in span &&
+        (typeof span.parentId !== "string" || span.parentId.length === 0)
+    ) {
         return false;
     }
 

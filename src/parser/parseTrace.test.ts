@@ -267,3 +267,39 @@ test("CRLF line endings are handled correctly", () => {
     const result = parseTrace(input);
     assert.equal(result.length, 2);
 });
+
+// ─── Task 13: parentId validation ────────────────────────────────────────────
+
+test("parentId: missing is valid", () => {
+    const result = parseTrace(line(VALID));
+    assert.equal(result.length, 1);
+});
+
+test("parentId: valid string is accepted", () => {
+    const result = parseTrace(
+        line({ ...VALID, id: "child", parentId: "root" })
+    );
+
+    assert.equal(result[0]?.parentId, "root");
+});
+
+test("parentId: number is invalid", () => {
+    assert.throws(
+        () => parseTrace(line(with_("parentId", 123))),
+        /Invalid span on line 1/
+    );
+});
+
+test("parentId: null is invalid", () => {
+    assert.throws(
+        () => parseTrace(line(with_("parentId", null))),
+        /Invalid span on line 1/
+    );
+});
+
+test("parentId: empty string is invalid", () => {
+    assert.throws(
+        () => parseTrace(line(with_("parentId", ""))),
+        /Invalid span on line 1/
+    );
+});
