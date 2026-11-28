@@ -1,0 +1,3 @@
+{"id":"agent","name":"AI Agent","start":0,"end":5,"tokens":500,"state":"ok"}
+{"id":"search","parentId":"agent","name":"Web Search","start":1,"end":2,"tokens":100,"state":"error"}
+{"id":"llm","parentId":"agent","name":"LLM Call","start":2,"end":4,"tokens":300,"state":"ok"}

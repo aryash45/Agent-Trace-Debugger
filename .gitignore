@@ -1,20 +1,18 @@
-# Dependencies
-node_modules/
-
-# Build output
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
 dist/
+build/
 
-# TypeScript incremental build info
-*.tsbuildinfo
-
-# OS files
+# OS / Editor
 .DS_Store
 Thumbs.db
-
-# Editor directories
 .vscode/
 .idea/
 
 # Logs
 *.log
-npm-debug.log*
